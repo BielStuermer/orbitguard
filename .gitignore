@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+orbitguard_relatorio.txt
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+*.swp
+*.swo
+.vscode/
+.idea/

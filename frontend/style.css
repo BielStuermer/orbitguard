@@ -1,0 +1,942 @@
+/* ==========================================================================
+   OrbitGuard — Sistema de Design e Estilos do Dashboard
+   Tema preto e laranja — Global Solution 2026
+   Sem dependências externas.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. TOKENS DE DESIGN
+   Fonte única de verdade para todos os valores visuais.
+   script.js lê nomes de classes; esses tokens definem a aparência delas.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Planos de fundo — pretos quentes */
+  --color-bg-deep:       #080604;
+  --color-bg-surface:    #100c08;
+  --color-bg-card:       #130e09;
+  --color-bg-card-hover: #1c1208;
+  --color-bg-header:     #060402;
+  --color-border:        #2e1c08;
+  --color-border-subtle: #1c1008;
+
+  /* Destaque — paleta laranja */
+  --color-accent:        #FF6B00;
+  --color-accent-bright: #FF8C00;
+  --color-accent-dim:    #3d1800;
+  --color-accent-glow:   rgba(255, 107, 0, 0.18);
+
+  /* Paleta de risco — valores espelhados em script.js */
+  --color-risk-low:      #00ff88;
+  --color-risk-low-dim:  #003d20;
+  --color-risk-med:      #ffb800;
+  --color-risk-med-dim:  #3d2c00;
+  --color-risk-high:     #ff3333;
+  --color-risk-high-dim: #3d0000;
+
+  /* Texto */
+  --color-text-primary:  #f0e8e0;
+  --color-text-secondary:#8a7060;
+  --color-text-muted:    #4a3020;
+
+  /* Tipografia */
+  --font-display: "Courier New", Courier, monospace;
+  --font-ui:      "Segoe UI", system-ui, sans-serif;
+
+  /* Escala de espaçamento */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+
+  /* Raios de borda */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow-card:        0 4px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow-accent: 0 0 24px rgba(255, 107, 0, 0.20);
+  --shadow-glow-low:    0 0 20px rgba(0, 255, 136, 0.15);
+  --shadow-glow-med:    0 0 20px rgba(255, 184, 0, 0.15);
+  --shadow-glow-high:   0 0 20px rgba(255, 51, 51, 0.20);
+
+  /* Transições */
+  --transition-fast:   150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow:   600ms ease;
+
+  /* Efeitos visuais — atualizados pelo script.js */
+  --mx: 50%;
+  --my: 50%;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET E BASE
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- EFEITO 1: Brilho radial que segue o cursor ---
+   Atualizado a cada mousemove via --mx e --my pelo script.js. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    900px circle at var(--mx) var(--my),
+    rgba(255, 107, 0, 0.09) 0%,
+    rgba(255, 60,  0, 0.04) 40%,
+    transparent 70%
+  );
+  transition: background 60ms linear;
+}
+
+/* --- Campo de estrelas com partículas em tons alaranjados --- */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 15%  20%, rgba(255, 160, 80, 0.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72%   8%, rgba(255, 200,100, 0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 44%  55%, rgba(255, 140, 60, 0.20) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88%  42%, rgba(255, 180, 80, 0.22) 0%, transparent 100%),
+    radial-gradient(1px 1px at  6%  78%, rgba(255, 120, 40, 0.18) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60%  91%, rgba(255, 160, 60, 0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30%   3%, rgba(255, 200, 80, 0.20) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95%  67%, rgba(255, 140, 40, 0.16) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52%  34%, rgba(255, 180,100, 0.18) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78%  82%, rgba(255, 120, 60, 0.14) 0%, transparent 100%);
+}
+
+/* --- EFEITO 2: Orbs de aurora flutuante (injetados pelo script.js) --- */
+.aurora-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.aurora-orb-1 {
+  width: 500px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(255, 80, 0, 0.18) 0%, transparent 70%);
+  top: 10%;
+  left: -10%;
+  animation: aurora-drift-1 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+  width: 400px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(255, 140, 0, 0.12) 0%, transparent 70%);
+  bottom: 5%;
+  right: -8%;
+  animation: aurora-drift-2 18s ease-in-out infinite alternate;
+}
+
+/* Todo o conteúdo do dashboard fica acima dos efeitos de fundo */
+.site-header,
+.dashboard,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. UTILITÁRIOS DE TIPOGRAFIA
+   -------------------------------------------------------------------------- */
+
+.font-display  { font-family: var(--font-display); }
+.text-accent   { color: var(--color-accent); }
+.text-muted    { color: var(--color-text-muted); }
+.text-secondary{ color: var(--color-text-secondary); }
+
+
+/* --------------------------------------------------------------------------
+   4. CABEÇALHO
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+  background-color: var(--color-bg-header);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: border-bottom-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Cabeçalho brilha mais quando o usuário rola a página */
+.site-header.scrolled {
+  border-bottom-color: var(--color-accent-dim);
+  box-shadow: 0 2px 30px rgba(255, 107, 0, 0.12);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.brand-icon {
+  font-size: 2rem;
+  color: var(--color-accent);
+  animation: orbit-spin 12s linear infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.6));
+}
+
+/* --- EFEITO 3: Nome ORBITGUARD com gradiente laranja animado --- */
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #FF6B00 0%, #FFB347 40%, #FF8C00 60%, #FF6B00 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-flow 5s linear infinite;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  transition: background-color var(--transition-normal);
+}
+
+.status-dot.online {
+  background-color: var(--color-risk-low);
+  box-shadow: 0 0 8px var(--color-risk-low);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.status-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. LAYOUT DO DASHBOARD
+   -------------------------------------------------------------------------- */
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. PAINEL DE SENSORES — cards de temperatura e umidade lado a lado
+   -------------------------------------------------------------------------- */
+
+.sensor-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.sensor-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition:
+    border-color     var(--transition-normal),
+    box-shadow       var(--transition-normal),
+    background-color var(--transition-normal);
+}
+
+.sensor-card:hover {
+  background-color: var(--color-bg-card-hover);
+  border-color: var(--color-accent-dim);
+  box-shadow: var(--shadow-card), var(--shadow-glow-accent);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.card-icon { font-size: 1.25rem; }
+
+.card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+}
+
+.card-body {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.reading-value {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  transition: color var(--transition-normal);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255, 107, 0, 0.35);
+}
+
+.reading-unit {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.trend-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.trend-value {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.trend-value.rising  { color: var(--color-risk-high); }
+.trend-value.falling { color: var(--color-accent); }
+.trend-value.stable  { color: var(--color-risk-low); }
+
+
+/* --------------------------------------------------------------------------
+   7. CARD DE RISCO — exibição de avaliação em largura total
+   -------------------------------------------------------------------------- */
+
+.risk-panel { width: 100%; }
+
+.risk-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  transition:
+    border-color     var(--transition-slow),
+    box-shadow       var(--transition-slow),
+    background-color var(--transition-slow);
+}
+
+.risk-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.risk-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+.risk-level-label {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-normal);
+}
+
+.risk-description {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.risk-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.risk-indicator {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--color-bg-surface);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.risk-indicator-inner {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  transition: background-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.risk-level-code {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  transition: color var(--transition-normal);
+}
+
+/* Modificadores de estado de risco — aplicados pelo script.js ao #risk-card */
+
+.risk--low .risk-level-label,
+.risk--low .risk-level-code    { color: var(--color-risk-low); }
+.risk--low .risk-indicator     { border-color: var(--color-risk-low); box-shadow: var(--shadow-glow-low); }
+.risk--low .risk-indicator-inner {
+  background-color: var(--color-risk-low);
+  box-shadow: 0 0 18px var(--color-risk-low);
+  animation: pulse-low 3s ease-in-out infinite;
+}
+.risk--low { border-color: var(--color-risk-low-dim); }
+
+.risk--medium .risk-level-label,
+.risk--medium .risk-level-code  { color: var(--color-risk-med); }
+.risk--medium .risk-indicator   { border-color: var(--color-risk-med); box-shadow: var(--shadow-glow-med); }
+.risk--medium .risk-indicator-inner {
+  background-color: var(--color-risk-med);
+  box-shadow: 0 0 18px var(--color-risk-med);
+  animation: pulse-med 2s ease-in-out infinite;
+}
+.risk--medium { border-color: var(--color-risk-med-dim); }
+
+.risk--high .risk-level-label,
+.risk--high .risk-level-code    { color: var(--color-risk-high); }
+.risk--high .risk-indicator     { border-color: var(--color-risk-high); box-shadow: var(--shadow-glow-high); }
+.risk--high .risk-indicator-inner {
+  background-color: var(--color-risk-high);
+  box-shadow: 0 0 24px var(--color-risk-high);
+  animation: pulse-high 1s ease-in-out infinite;
+}
+.risk--high { border-color: var(--color-risk-high-dim); box-shadow: var(--shadow-glow-high); }
+
+
+/* --------------------------------------------------------------------------
+   8. BARRA DE ESTATÍSTICAS
+   -------------------------------------------------------------------------- */
+
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+}
+
+.stat-item {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.stat-item:hover {
+  border-color: var(--color-accent-dim);
+  box-shadow: 0 0 16px rgba(255, 107, 0, 0.10);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 12px rgba(255, 107, 0, 0.30);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. PAINEL DE ANÁLISE MANUAL
+   -------------------------------------------------------------------------- */
+
+.manual-panel {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.manual-panel:focus-within {
+  border-color: var(--color-accent-dim);
+  box-shadow: var(--shadow-card), 0 0 20px rgba(255, 107, 0, 0.08);
+}
+
+.manual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.manual-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.manual-icon { color: var(--color-accent); }
+
+/* Badge indica o modo atual: "Auto" (cinza) ou "Manual" (laranja) */
+.manual-badge {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.manual-badge.active {
+  background-color: var(--color-accent-dim);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.25);
+}
+
+.manual-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: var(--space-md);
+}
+
+.manual-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.manual-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--color-text-muted);
+}
+
+.manual-input {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  -moz-appearance: textfield;
+}
+
+.manual-input::-webkit-outer-spin-button,
+.manual-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+.manual-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.manual-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+}
+
+.manual-input.input-error {
+  border-color: var(--color-risk-high);
+  box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.12);
+}
+
+.analyze-btn {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #080604;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--space-sm) var(--space-lg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast), filter var(--transition-fast);
+  box-shadow: 0 2px 12px rgba(255, 107, 0, 0.30);
+}
+
+.analyze-btn:hover {
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.50);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.analyze-btn:active {
+  transform: translateY(0px);
+  filter: brightness(0.95);
+}
+
+.manual-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  min-height: 1.2em;
+  transition: color var(--transition-normal);
+}
+
+.manual-hint.hint-error   { color: var(--color-risk-high); }
+.manual-hint.hint-success { color: var(--color-risk-low); }
+.manual-hint.hint-warning { color: var(--color-risk-med); }
+
+
+/* --------------------------------------------------------------------------
+   10. PAINEL DE ALERTAS
+   -------------------------------------------------------------------------- */
+
+.alerts-panel {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.alerts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.alerts-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.alerts-icon { color: var(--color-accent); }
+
+.alerts-clear-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.alerts-clear-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.15);
+}
+
+.alerts-list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.alerts-list::-webkit-scrollbar       { width: 4px; }
+.alerts-list::-webkit-scrollbar-track { background: transparent; }
+.alerts-list::-webkit-scrollbar-thumb { background-color: var(--color-accent-dim); border-radius: 2px; }
+
+.alerts-empty {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: var(--space-sm) 0;
+}
+
+/* Itens de alerta — injetados pelo script.js */
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid transparent;
+  font-size: 0.85rem;
+  animation: slide-in var(--transition-normal) ease;
+}
+
+.alert-item.alert--high {
+  background-color: var(--color-risk-high-dim);
+  border-left-color: var(--color-risk-high);
+  color: var(--color-risk-high);
+}
+
+.alert-item.alert--medium {
+  background-color: var(--color-risk-med-dim);
+  border-left-color: var(--color-risk-med);
+  color: var(--color-risk-med);
+}
+
+.alert-timestamp {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.alert-message { flex: 1; }
+
+
+/* --------------------------------------------------------------------------
+   11. RODAPÉ
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-header);
+}
+
+.footer-text {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. ANIMAÇÕES DE KEYFRAME
+   -------------------------------------------------------------------------- */
+
+/* Brilho deslizante no nome da marca */
+@keyframes gradient-flow {
+  0%   { background-position: 0%   center; }
+  100% { background-position: 200% center; }
+}
+
+/* Ícone de órbita girando */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulso do indicador de status */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Pulsos do indicador de risco — velocidade sinaliza urgência */
+@keyframes pulse-low {
+  0%, 100% { box-shadow: 0 0 12px var(--color-risk-low); }
+  50%       { box-shadow: 0 0 28px var(--color-risk-low); }
+}
+
+@keyframes pulse-med {
+  0%, 100% { box-shadow: 0 0 12px var(--color-risk-med); }
+  50%       { box-shadow: 0 0 32px var(--color-risk-med); }
+}
+
+@keyframes pulse-high {
+  0%, 100% { box-shadow: 0 0 16px var(--color-risk-high); }
+  50%       { box-shadow: 0 0 40px var(--color-risk-high); }
+}
+
+/* Entrada de novo alerta */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Flash do valor do sensor ao atualizar */
+@keyframes value-flash {
+  0%   { opacity: 1; }
+  30%  { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.flash { animation: value-flash 400ms ease; }
+
+/* Deriva dos orbs de aurora — cada um se move de forma independente */
+@keyframes aurora-drift-1 {
+  0%   { transform: translate(0px, 0px)   scale(1); }
+  33%  { transform: translate(80px, 40px) scale(1.1); }
+  66%  { transform: translate(20px, 80px) scale(0.95); }
+  100% { transform: translate(60px, 20px) scale(1.05); }
+}
+
+@keyframes aurora-drift-2 {
+  0%   { transform: translate(0px,  0px)    scale(1); }
+  33%  { transform: translate(-60px, 30px)  scale(0.9); }
+  66%  { transform: translate(-20px, -50px) scale(1.1); }
+  100% { transform: translate(-40px, 20px)  scale(0.95); }
+}
+
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVIDADE — colapsa para coluna única em telas pequenas
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .sensor-panel { grid-template-columns: 1fr; }
+
+  .stats-panel { grid-template-columns: repeat(3, 1fr); }
+
+  .manual-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analyze-btn {
+    grid-column: 1 / -1;
+  }
+
+  .risk-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-panel { grid-template-columns: repeat(2, 1fr); }
+  .reading-value { font-size: 2.2rem; }
+}

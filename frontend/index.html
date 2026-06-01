@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitGuard — Monitor de Risco de Incêndio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================================
+       CABEÇALHO — Identidade visual e indicador de status do sistema
+  ====================================================================== -->
+  <header class="site-header">
+    <div class="header-brand">
+      <span class="brand-icon">◉</span>
+      <div class="brand-text">
+        <h1 class="brand-name">OrbitGuard</h1>
+        <p class="brand-tagline">Monitor de Risco de Incêndio Ambiental</p>
+      </div>
+    </div>
+
+    <div class="header-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-label" id="status-label">Inicializando...</span>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       DASHBOARD PRINCIPAL
+  ====================================================================== -->
+  <main class="dashboard">
+
+    <!-- -----------------------------------------------------------------
+         LINHA 1 — Leituras dos sensores: temperatura e umidade lado a lado
+    ------------------------------------------------------------------ -->
+    <section class="sensor-panel" aria-label="Leituras dos Sensores">
+
+      <!-- Card de Temperatura -->
+      <article class="sensor-card" id="temperature-card">
+        <div class="card-header">
+          <span class="card-icon">🌡</span>
+          <h2 class="card-title">Temperatura</h2>
+        </div>
+        <div class="card-body">
+          <p class="reading-value" id="temperature-value">--.-</p>
+          <p class="reading-unit">°C</p>
+        </div>
+        <div class="card-footer">
+          <span class="trend-label">Tendência</span>
+          <span class="trend-value" id="temperature-trend">—</span>
+        </div>
+      </article>
+
+      <!-- Card de Umidade -->
+      <article class="sensor-card" id="humidity-card">
+        <div class="card-header">
+          <span class="card-icon">💧</span>
+          <h2 class="card-title">Umidade</h2>
+        </div>
+        <div class="card-body">
+          <p class="reading-value" id="humidity-value">--.-</p>
+          <p class="reading-unit">% UR</p>
+        </div>
+        <div class="card-footer">
+          <span class="trend-label">Tendência</span>
+          <span class="trend-value" id="humidity-trend">—</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         LINHA 2 — Análise manual: entrada de valores pelo usuário
+    ------------------------------------------------------------------ -->
+    <section class="manual-panel" aria-label="Análise Manual">
+
+      <div class="manual-header">
+        <h2 class="manual-title">
+          <span class="manual-icon">⌨</span>
+          Análise Manual
+        </h2>
+        <span class="manual-badge" id="manual-badge">Auto</span>
+      </div>
+
+      <div class="manual-form">
+        <div class="manual-field">
+          <label class="manual-label" for="input-temperature">Temperatura (°C)</label>
+          <input
+            class="manual-input"
+            type="number"
+            id="input-temperature"
+            placeholder="Ex: 46.0"
+            min="-40"
+            max="85"
+            step="0.1"
+          />
+        </div>
+
+        <div class="manual-field">
+          <label class="manual-label" for="input-humidity">Umidade (%)</label>
+          <input
+            class="manual-input"
+            type="number"
+            id="input-humidity"
+            placeholder="Ex: 28.0"
+            min="0"
+            max="100"
+            step="0.1"
+          />
+        </div>
+
+        <button class="analyze-btn" id="analyze-btn" type="button">
+          Analisar Risco
+        </button>
+      </div>
+
+      <p class="manual-hint" id="manual-hint">
+        Insira os valores e clique em Analisar Risco. A simulação continua em segundo plano.
+      </p>
+
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         LINHA 3 — Card de avaliação de risco (largura total)
+    ------------------------------------------------------------------ -->
+    <section class="risk-panel" aria-label="Avaliação de Risco">
+
+      <article class="risk-card" id="risk-card">
+        <div class="risk-card-left">
+          <p class="risk-eyebrow">Nível de Risco Atual</p>
+          <p class="risk-level-label" id="risk-level-label">—</p>
+          <p class="risk-description" id="risk-description">Aguardando primeira leitura...</p>
+        </div>
+        <div class="risk-card-right">
+          <div class="risk-indicator" id="risk-indicator">
+            <span class="risk-indicator-inner" id="risk-indicator-inner"></span>
+          </div>
+          <p class="risk-level-code" id="risk-level-code">—</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         LINHA 4 — Barra de estatísticas: contadores e picos da sessão
+    ------------------------------------------------------------------ -->
+    <section class="stats-panel" aria-label="Estatísticas da Sessão">
+
+      <div class="stat-item">
+        <p class="stat-value" id="stat-readings">0</p>
+        <p class="stat-label">Leituras</p>
+      </div>
+
+      <div class="stat-item">
+        <p class="stat-value" id="stat-uptime">00:00</p>
+        <p class="stat-label">Tempo Ativo</p>
+      </div>
+
+      <div class="stat-item">
+        <p class="stat-value" id="stat-peak-temp">--.-°C</p>
+        <p class="stat-label">Pico Temp.</p>
+      </div>
+
+      <div class="stat-item">
+        <p class="stat-value" id="stat-min-hum">--.-%</p>
+        <p class="stat-label">Mín. Umidade</p>
+      </div>
+
+      <div class="stat-item">
+        <p class="stat-value" id="stat-high-count">0</p>
+        <p class="stat-label">Alertas Críticos</p>
+      </div>
+
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         LINHA 5 — Painel de alertas: histórico rolável de eventos
+    ------------------------------------------------------------------ -->
+    <section class="alerts-panel" aria-label="Histórico de Alertas">
+
+      <div class="alerts-header">
+        <h2 class="alerts-title">
+          <span class="alerts-icon">⚠</span>
+          Histórico de Alertas
+        </h2>
+        <button class="alerts-clear-btn" id="alerts-clear-btn" type="button">
+          Limpar
+        </button>
+      </div>
+
+      <ul class="alerts-list" id="alerts-list" role="log" aria-live="polite">
+        <li class="alerts-empty" id="alerts-empty">
+          Nenhum alerta registrado nesta sessão.
+        </li>
+      </ul>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ — Timestamp da última atualização
+  ====================================================================== -->
+  <footer class="site-footer">
+    <p class="footer-text">
+      Última atualização:
+      <span id="last-update">—</span>
+    </p>
+    <p class="footer-text">OrbitGuard · Global Solution 2026</p>
+  </footer>
+
+  <!-- script.js carregado por último para garantir que o DOM esteja completo -->
+  <script src="script.js"></script>
+
+</body>
+</html>
