@@ -47,9 +47,9 @@ O OrbitGuard é inspirado nos sistemas de observação terrestre operados por sa
 ## 2. Arquitetura do Sistema
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    SISTEMA ORBITGUARD                         │
-│                                                              │
+┌────────────────────────────────────────────────────────────┐
+│                    SISTEMA ORBITGUARD                      │
+│                                                            │
 │   ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    │
 │   │   FRONTEND  │    │   BACKEND   │    │   ARDUINO   │    │
 │   │ (Navegador) │    │   (Python)  │    │  (Hardware) │    │
@@ -57,12 +57,12 @@ O OrbitGuard é inspirado nos sistemas de observação terrestre operados por sa
 │   │ index.html  │    │  main.py    │    │ orbitguard  │    │
 │   │ style.css   │    │  risk_      │    │    .ino     │    │
 │   │ script.js   │    │  engine.py  │    │             │    │
-│   └──────┬──────┘    └──────┬──────┘    └──────┬──────┘   │
-│          │                  │                  │            │
-│          └──────────────────┴──────────────────┘            │
-│                      PROTOCOLO COMPARTILHADO                 │
-│          Mesmos limiares · Mesmos níveis · Mesmos rótulos    │
-└─────────────────────────────────────────────────────────────┘
+│   └──────┬──────┘    └──────┬──────┘    └──────┬──────┘    │
+│          │                  │                  │           │
+│          └──────────────────┴──────────────────┘           │
+│                      PROTOCOLO COMPARTILHADO               │
+│          Mesmos limiares · Mesmos níveis · Mesmos rótulos  │
+└────────────────────────────────────────────────────────────┘
 ```
 
 As três plataformas não se comunicam em tempo de execução. Elas compartilham um **protocolo**: limiares idênticos, nomes de níveis e rótulos de saída. Isso significa que uma leitura de T=46°C, U=28% produz `RISCO CRÍTICO` no dashboard do navegador, no console Python e no LCD do Arduino — porque as três implementam a mesma função.
