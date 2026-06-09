@@ -3,6 +3,14 @@
 > Projeto acadêmico — Global Solution 2026 · FIAP · Engenharia de Software
 > Sistema de monitoramento ambiental inspirado nas tecnologias de observação da Terra usadas na indústria espacial.
 
+## Equipe
+
+| Nome | RM |
+|---|---|
+| Luis Gabriel Pinheiro Stuermer | 572183 |
+| Arthur Veiga Demétrio | 570056 |
+| Matheus Marques de Souza | 573203 |
+
 ---
 
 ## Índice
